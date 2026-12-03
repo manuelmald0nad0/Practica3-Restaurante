@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Consomé de Trevélez</title>
+  <desc id="d">Consomé dorado en cuenco hondo con un huevo de codorniz escalfado.</desc>
+  <defs>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1a14" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#0d1a14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1a14" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e08a3c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#e08a3c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#0d1a14"/>
+  
+    <ellipse cx="600" cy="460" rx="400" ry="230" fill="#122b1e" opacity=".85"/>
+    <ellipse cx="600" cy="440" rx="380" ry="215" fill="#f2ece1" opacity=".95"/>
+    <ellipse cx="600" cy="440" rx="310" ry="170" fill="#c9a45c" opacity=".85"/>
+    <ellipse cx="600" cy="430" rx="290" ry="155" fill="#9c7a37" opacity=".55"/>
+    <ellipse cx="600" cy="430" rx="120" ry="66" fill="#f2ece1" opacity=".95"/>
+    <ellipse cx="600" cy="420" rx="58" ry="34" fill="#c9a45c" opacity=".9"/>
+    <ellipse cx="588" cy="412" rx="22" ry="12" fill="#f2ece1" opacity=".8"/>
+    <g fill="none" stroke="#f2ece1" stroke-width="2" opacity=".25">
+      <ellipse cx="600" cy="430" rx="200" ry="105"/><ellipse cx="600" cy="430" rx="255" ry="138"/>
+    </g>
+    <circle cx="860" cy="300" r="3" fill="#f2ece1" opacity=".6"/>
+    <circle cx="330" cy="560" r="3" fill="#f2ece1" opacity=".6"/>
+  <rect width="1200" height="900" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,1855 @@
+/* ==================================================================
+   AURELIA — «sala»
+   Rediseño completo. No se usa ni una clase en el HTML: todo el
+   diseño se aplica con selectores de etiqueta, con :has() para los
+   estados y con variables en :root.
+   Paleta conservada: verde oscuro, dorado, crema.
+   ================================================================== */
+
+/* Font embed */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap');
+
+@font-face {
+    font-family: "Author Signature";
+    src: url(fonts/AuthorSignature.ttf) format("truetype");
+    font-display: swap;
+}
+
+/* ---------------------------- TOKENS ---------------------------- */
+
+:root {
+    color-scheme: dark;
+
+    --back: #0b1912;
+    --front: #f2ece1;
+    --gold: #c9a45c;
+    --paper: #12261b;
+    --muted: #9a9488;
+    --note: #c6bfb3;
+    --line: rgba(242, 236, 225, .16);
+    --line-strong: rgba(242, 236, 225, .34);
+
+    --display: "Poppins", "Helvetica", sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+
+    --container: 1560px;
+    --gutter: clamp(1.15rem, 3.2vw, 3rem);
+    --space: clamp(3.5rem, 6vw, 7rem);
+    --radius: 2px;
+}
+
+/* ------------------------ RESET Y BASE ------------------------ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--back);
+    color: var(--front);
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(.95rem, .9rem + .18vw, 1.05rem);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+blockquote,
+figure,
+address {
+    margin: 0;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--back);
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* ------------------------ PIEZAS BASE ------------------------- */
+
+/* el enlace de salto solo aparece al enfocarlo */
+body > a:first-child {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 999;
+    padding: .85rem 1.1rem;
+    background: var(--front);
+    color: var(--back);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform .18s ease;
+}
+
+body > a:first-child:focus {
+    transform: translateY(0);
+}
+
+/* todas las secciones comparten rejilla y márgenes laterales */
+body > header,
+main > section,
+main > a,
+body > footer {
+    padding-inline: max(var(--gutter), (100% - var(--container)) / 2);
+}
+
+/* iconos dentro de enlaces */
+a > svg {
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+    transition: transform .3s ease;
+}
+
+/* ------------------------------ CABECERA ------------------------ */
+
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: clamp(4rem, 5vw, 5.25rem);
+    background: var(--back);
+    border-bottom: 1px solid var(--line);
+}
+
+body > header > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .85rem;
+    color: var(--front);
+    text-decoration: none;
+    position: relative;
+    z-index: 3;
+}
+
+body > header > a svg {
+    width: clamp(2.1rem, 2.4vw, 2.6rem);
+    color: var(--gold);
+    transition: transform .3s ease;
+}
+
+body > header > a span {
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+}
+
+body > header > a:hover svg {
+    transform: rotate(-6deg);
+}
+
+/* botón hamburguesa */
+body > header > button {
+    position: relative;
+    display: none;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+    z-index: 3;
+}
+
+body > header > button span {
+    position: absolute;
+    left: 50%;
+    width: 1.15rem;
+    height: 1px;
+    background: var(--front);
+    transform: translateX(-50%);
+    transition: transform .3s ease, opacity .3s ease, width .3s ease;
+}
+
+body > header > button span:nth-child(1) { top: 16px; }
+body > header > button span:nth-child(2) { top: 21px; width: .8rem; }
+body > header > button span:nth-child(3) { top: 26px; }
+
+/* navegación de escritorio */
+body > header > nav {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: clamp(1rem, 1.8vw, 2rem);
+}
+
+body > header > nav > ul {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+}
+
+body > header > nav > ul > li {
+    display: flex;
+}
+
+body > header > nav > ul a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-inline: clamp(.8rem, 1.4vw, 1.5rem);
+    border-left: 1px solid var(--line);
+    color: var(--front);
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+body > header > nav > ul a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .35s ease;
+}
+
+body > header > nav > ul a:hover::after,
+body > header > nav > ul a:focus-visible::after,
+body > header > nav > ul a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+body > header > nav > ul a[aria-current="page"] {
+    color: var(--gold);
+}
+
+body > header > nav > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+    padding: .8rem 1.3rem;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--gold);
+    color: var(--back);
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+body > header > nav > a:hover {
+    background: var(--front);
+    border-color: var(--front);
+}
+
+body > header > nav > a:hover svg {
+    transform: translateX(.3rem);
+}
+
+body > header > nav > p {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    body > header > button {
+        display: block;
+    }
+
+    body > header > nav {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 2rem;
+        height: 100dvh;
+        padding: 6rem var(--gutter) 2rem;
+        overflow-y: auto;
+        background: var(--back);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition: opacity .35s ease, visibility 0s linear .4s, transform .4s ease;
+    }
+
+    body > header > nav > ul {
+        flex-direction: column;
+        counter-reset: item;
+    }
+
+    body > header > nav > ul > li {
+        border-bottom: 1px solid var(--line);
+        counter-increment: item;
+    }
+
+    body > header > nav > ul a {
+        justify-content: space-between;
+        padding: 1.1rem 0;
+        border-left: 0;
+        font-size: clamp(1.6rem, 1rem + 3vw, 2.75rem);
+        font-weight: 600;
+        letter-spacing: .02em;
+    }
+
+    body > header > nav > ul a::before {
+        content: "0" counter(item);
+        order: 2;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: 1rem;
+    }
+
+    body > header > nav > ul a::after {
+        display: none;
+    }
+
+    body > header > nav > a {
+        justify-content: space-between;
+        align-self: stretch;
+        min-height: 3.25rem;
+    }
+
+    body > header > nav > p {
+        display: block;
+        color: var(--muted);
+        font-size: .7rem;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+    }
+
+    body.menu-open > header > nav {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    body.menu-open > header > button span:nth-child(1) {
+        transform: translateX(-50%) translateY(5px) rotate(45deg);
+    }
+
+    body.menu-open > header > button span:nth-child(2) {
+        opacity: 0;
+    }
+
+    body.menu-open > header > button span:nth-child(3) {
+        transform: translateX(-50%) translateY(-5px) rotate(-45deg);
+    }
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- */
+/* HERO A PANTALLA COMPLETA                                        */
+/* ---------------------------------------------------------------- */
+
+main > section:first-of-type {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(100dvh - clamp(4rem, 5vw, 5.25rem));
+    min-height: calc(100vh - clamp(4rem, 5vw, 5.25rem));
+    min-height: calc(100svh - clamp(4rem, 5vw, 5.25rem));
+    padding-block: clamp(3rem, 8vh, 7rem) clamp(1.25rem, 2.5vw, 2rem);
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid var(--line);
+}
+
+/* la foto ocupa el hero entero, por detrás */
+main > section:first-of-type > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+main > section:first-of-type::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(to top, rgba(11, 25, 18, .96) 0%, rgba(11, 25, 18, .72) 42%, rgba(11, 25, 18, .38) 72%, rgba(11, 25, 18, .72) 100%);
+}
+
+/* etiqueta superior: número + nombre de la página */
+main > section:first-of-type > div > p:first-child {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+main > section:first-of-type > div > p:first-child span {
+    color: var(--gold);
+}
+
+/* titular del hero */
+main > section:first-of-type h1 {
+    max-width: 16ch;
+    font-size: clamp(2.9rem, 1rem + 8.2vw, 9.5rem);
+    font-weight: 600;
+    line-height: .84;
+    margin-bottom: clamp(.75rem, 1.5vw, 1.25rem);
+    letter-spacing: -.04em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+main > section:first-of-type h1 em {
+    display: inline;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.02em;
+    line-height: .95;
+    letter-spacing: -.01em;
+    text-transform: none;
+    color: var(--gold);
+}
+
+/* párrafo de entrada + acciones, en dos columnas a la derecha */
+main > section:first-of-type > div > p:nth-of-type(2) {
+    max-width: 34ch;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    font-size: clamp(1rem, .9rem + .45vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--front);
+}
+
+main > section:first-of-type > div > p:nth-of-type(3) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.75rem;
+    margin-top: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+main > section:first-of-type > div > p:nth-of-type(3) a:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 3rem;
+    padding: .85rem 1.35rem;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--gold);
+    color: var(--back);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .35s ease, border-color .35s ease;
+}
+
+main > section:first-of-type > div > p:nth-of-type(3) a:first-child:hover {
+    background: var(--front);
+    border-color: var(--front);
+}
+
+main > section:first-of-type > div > p:nth-of-type(3) a:first-child:hover svg {
+    transform: translateX(.3rem);
+}
+
+main > section:first-of-type > div > p:nth-of-type(3) a + a {
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--front);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .3s ease, border-color .3s ease;
+}
+
+main > section:first-of-type > div > p:nth-of-type(3) a + a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+/* nota de la esquina */
+main > section:first-of-type > p {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+/* flecha de bajada */
+main > section:first-of-type > a {
+    position: absolute;
+    right: max(var(--gutter), (100% - var(--container)) / 2);
+    bottom: clamp(1.25rem, 2.5vw, 2rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--front);
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+main > section:first-of-type > a svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    transform: rotate(90deg);
+}
+
+main > section:first-of-type > a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--back);
+}
+
+/* el ancla invisible que salta al contenido */
+main > a {
+    display: block;
+    height: 0;
+}
+
+/* ---------------------------- SECCIONES ------------------------ */
+
+main > section {
+    padding-block: var(--space);
+    border-bottom: 1px solid var(--line);
+}
+
+/* cabecera de sección: rótulo, título y nota */
+main > section > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: end;
+    gap: clamp(1rem, 2vw, 3rem);
+    padding-bottom: clamp(1.5rem, 2.4vw, 2.5rem);
+    margin-bottom: clamp(1.75rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--line);
+}
+
+main > section > header > p:first-child {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .7rem;
+    margin-bottom: 1rem;
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+main > section > header > p:first-child span {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+main > section > header h2 {
+    font-size: clamp(1.8rem, 1.1rem + 2.8vw, 4.2rem);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+main > section > header h2 em {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.06em;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--gold);
+}
+
+main > section > header > p:last-child:not(:first-child) {
+    justify-self: end;
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 860px) {
+    main > section > header {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main > section > header > p:last-child:not(:first-child) {
+        justify-self: start;
+        max-width: 100%;
+    }
+}
+
+/* fotos: marco con etiqueta */
+main figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--paper);
+}
+
+main figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2, .6, .2, 1);
+}
+
+main figure:hover img {
+    transform: scale(1.03);
+}
+
+main figcaption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: .55rem .9rem;
+    background: rgba(11, 25, 18, .86);
+    color: var(--front);
+    font-size: .66rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+}
+
+/* ---------------------------------------------------------------- */
+/* HISTORIA (home)                                                 */
+/* ---------------------------------------------------------------- */
+
+#story > div {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 4vw, 5rem);
+    align-items: start;
+}
+
+#story > div > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(.6rem, 1vw, 1rem);
+}
+
+#story > div > div figure:first-child {
+    aspect-ratio: 3 / 4;
+}
+
+#story > div > div figure:last-child {
+    aspect-ratio: 3 / 4;
+    align-self: end;
+    margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+#story blockquote {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+#story blockquote > p:first-child {
+    max-width: 22ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.9rem);
+    line-height: 1.12;
+    text-indent: -.42em;
+}
+
+#story blockquote > p:first-child::before {
+    content: "\201C";
+    color: var(--gold);
+}
+
+#story blockquote > p:first-child::after {
+    content: "\201D";
+    color: var(--gold);
+}
+
+#story blockquote > p:not(:first-child) {
+    max-width: 46ch;
+    color: var(--note);
+    font-size: .96rem;
+    line-height: 1.8;
+}
+
+#story blockquote > footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: .5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+#story blockquote > footer p:first-child {
+    font-family: "Author Signature", var(--serif), cursive;
+    font-size: clamp(1.9rem, 1.6rem + 1vw, 2.6rem);
+    line-height: 1;
+    color: var(--gold);
+}
+
+#story blockquote > footer p:last-child {
+    margin-top: .35rem;
+    color: var(--muted);
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+/* principios: lista numerada, no tarjetas */
+#story ol {
+    margin-top: clamp(2rem, 4vw, 4rem);
+    border-top: 1px solid var(--line);
+    counter-reset: principle;
+}
+
+#story ol li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: clamp(1rem, 1.6vw, 1.5rem);
+    border-bottom: 1px solid var(--line);
+    counter-increment: principle;
+}
+
+#story ol li::before {
+    content: "0" counter(principle);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+}
+
+#story ol strong {
+    font-size: clamp(1.1rem, 1rem + .5vw, 1.45rem);
+    font-weight: 500;
+}
+
+#story ol span {
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------- */
+/* MOMENTOS (home)                                                 */
+/* ---------------------------------------------------------------- */
+
+#moments > div {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(.6rem, 1vw, 1.1rem);
+}
+
+#moments > div figure {
+    grid-column: span 4;
+    aspect-ratio: 1 / 1;
+}
+
+#moments > div figure:nth-child(1) {
+    grid-column: span 7;
+    aspect-ratio: 16 / 10;
+}
+
+#moments > div figure:nth-child(2) {
+    grid-column: span 5;
+    aspect-ratio: 4 / 3;
+}
+
+#moments > div figure:nth-child(3) {
+    grid-column: span 5;
+    aspect-ratio: 4 / 3;
+}
+
+#moments > div figure:nth-child(4) {
+    grid-column: span 7;
+    aspect-ratio: 16 / 10;
+}
+
+/* ---------------------------------------------------------------- */
+/* ENLACES A OTRAS PÁGINAS (home)                                  */
+/* ---------------------------------------------------------------- */
+
+main > section:nth-of-type(3) nav ol {
+    border-top: 1px solid var(--line);
+}
+
+main > section:nth-of-type(3) nav li {
+    border-bottom: 1px solid var(--line);
+}
+
+main > section:nth-of-type(3) nav a {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, .8fr) 2.5rem;
+    align-items: center;
+    gap: 1rem;
+    padding-block: clamp(1rem, 1.8vw, 1.75rem);
+    color: var(--front);
+    text-decoration: none;
+    transition: color .3s ease, padding-inline .3s ease;
+}
+
+main > section:nth-of-type(3) nav a > span {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+}
+
+main > section:nth-of-type(3) nav a > strong {
+    font-size: clamp(1.6rem, 1.1rem + 2vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+}
+
+main > section:nth-of-type(3) nav a > em {
+    color: var(--muted);
+    font-size: .88rem;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+main > section:nth-of-type(3) nav a > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    justify-self: end;
+}
+
+main > section:nth-of-type(3) nav a:hover,
+main > section:nth-of-type(3) nav a:focus-visible {
+    color: var(--gold);
+    padding-inline: .75rem;
+}
+
+main > section:nth-of-type(3) nav a:hover svg {
+    transform: translateX(.35rem);
+}
+
+/* ---------------------------------------------------------------- */
+/* EQUIPO                                                          */
+/* ---------------------------------------------------------------- */
+
+/* ficha del jefe de cocina */
+#direction article {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(1.25rem, 3vw, 3.5rem);
+    align-items: center;
+}
+
+#direction article figure {
+    aspect-ratio: 4 / 5;
+}
+
+#direction article > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#direction article > div > p:first-child {
+    color: var(--gold);
+    font-size: .7rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+#direction article h3 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 4.5rem);
+    font-weight: 600;
+    line-height: .95;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+}
+
+#direction article p:not(:first-child) {
+    max-width: 46ch;
+    color: var(--note);
+    line-height: 1.8;
+}
+
+/* jefes de sección: fila con separadores verticales */
+#heads > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+}
+
+#heads > div > article {
+    padding: clamp(1rem, 1.6vw, 1.5rem) clamp(1rem, 1.4vw, 1.4rem) clamp(1.25rem, 2vw, 2rem) 0;
+    border-right: 1px solid var(--line);
+}
+
+#heads > div > article:last-child {
+    border-right: 0;
+}
+
+#heads > div > article figure {
+    aspect-ratio: 3 / 4;
+    margin-bottom: 1rem;
+}
+
+#heads > div > article p:first-of-type {
+    color: var(--gold);
+    font-size: .66rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+#heads > div > article h3 {
+    margin-top: .3rem;
+    font-size: clamp(1rem, .9rem + .45vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+#heads > div > article p:last-of-type {
+    margin-top: .45rem;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.65;
+}
+
+/* brigada: foto ancha + texto */
+#brigade article {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: center;
+}
+
+#brigade article figure {
+    aspect-ratio: 16 / 9;
+}
+
+#brigade article p:first-of-type {
+    color: var(--gold);
+    font-size: .66rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+#brigade article h3 {
+    margin-block: .4rem .75rem;
+    font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+}
+
+#brigade article p:last-of-type {
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+/* dos fotos de ambiente en diagonal */
+#pass > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(.6rem, 1vw, 1.1rem);
+}
+
+#pass > div figure:first-child {
+    aspect-ratio: 16 / 10;
+    align-self: start;
+}
+
+#pass > div figure:last-child {
+    aspect-ratio: 4 / 5;
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+#pass > p {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: clamp(2rem, 3vw, 3rem);
+}
+
+#pass > p a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    min-height: 3rem;
+    padding: .85rem 1.35rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--front);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+#pass > p a:hover {
+    background: var(--front);
+    border-color: var(--front);
+    color: var(--back);
+}
+
+#pass > p a:hover svg {
+    transform: translateX(.3rem);
+}
+
+/* ---------------------------------------------------------------- */
+/* CARTA                                                           */
+/* ---------------------------------------------------------------- */
+
+/* tres fotos en tira */
+#from-the-pass > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.6rem, 1vw, 1.1rem);
+}
+
+#from-the-pass > div figure {
+    aspect-ratio: 4 / 3;
+}
+
+/* los dos menús, en dos columnas */
+#menus > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 5rem);
+}
+
+#menus > div > article {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+}
+
+#menus > div > article > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#menus > div > article h3 {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+}
+
+#menus > div > article header p {
+    margin-top: .5rem;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+#menus > div > article header p:last-child {
+    flex-shrink: 0;
+    margin-top: 0;
+    text-align: right;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem);
+    line-height: 1;
+    color: var(--gold);
+}
+
+#menus > div > article header small {
+    display: block;
+    margin-top: .35rem;
+    font-family: var(--display);
+    font-style: normal;
+    font-size: .66rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+#menus ol {
+    counter-reset: course;
+}
+
+#menus ol li {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: .8rem;
+    border-top: 1px solid var(--line);
+    counter-increment: course;
+}
+
+#menus ol li::before {
+    content: counter(course, decimal-leading-zero);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--gold);
+    line-height: 1.5;
+}
+
+#menus ol strong {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+#menus ol span {
+    display: block;
+    margin-top: .15rem;
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.6;
+}
+
+#menus > div > article > p {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.6;
+}
+
+#menus > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2rem, 3vw, 3rem);
+    max-width: 100%;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+#menus > p a {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    min-height: 3rem;
+    padding: .85rem 1.35rem;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--gold);
+    color: var(--back);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .35s ease, border-color .35s ease;
+}
+
+#menus > p a:hover {
+    background: var(--front);
+    border-color: var(--front);
+}
+
+#menus > p a:hover svg {
+    transform: translateX(.3rem);
+}
+
+/* platos emblemáticos: foto y ficha alternando lados */
+#signature > div {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+#signature > div > article {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(1.25rem, 3vw, 3.5rem);
+    align-items: center;
+    padding-bottom: clamp(1.5rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--line);
+}
+
+#signature > div > article:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+#signature > div > article:nth-child(even) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+}
+
+#signature > div > article:nth-child(even) figure {
+    order: 2;
+}
+
+#signature > div > article figure {
+    aspect-ratio: 4 / 3;
+}
+
+#signature > div > article > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+}
+
+#signature h3 {
+    margin-block: .35rem .6rem;
+    font-size: clamp(1.3rem, 1rem + 1.4vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+}
+
+#signature > div > article > div > div > p {
+    color: var(--note);
+    font-size: .92rem;
+    line-height: 1.8;
+}
+
+#signature dl {
+    border-top: 1px solid var(--line);
+}
+
+#signature dt {
+    padding-top: .7rem;
+    color: var(--muted);
+    font-size: .64rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+#signature dd {
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- */
+/* CONTACTO                                                        */
+/* ---------------------------------------------------------------- */
+
+#find-us {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 4.5rem);
+    row-gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+}
+
+#find-us > header {
+    grid-column: 1 / -1;
+}
+
+#find-us > address {
+    grid-column: 1;
+    grid-row: 2;
+    border-top: 1px solid var(--line);
+    font-style: normal;
+}
+
+#find-us > address p:nth-child(odd) {
+    padding-top: .95rem;
+    color: var(--muted);
+    font-size: .66rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+#find-us > address p:nth-child(even) {
+    padding-bottom: .95rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .94rem;
+    line-height: 1.6;
+}
+
+#find-us > address a {
+    color: var(--front);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    transition: color .3s ease, border-color .3s ease;
+}
+
+#find-us > address a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+#find-us > ul {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+#find-us > ul a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    padding-inline: .6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--front);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+#find-us > ul a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--back);
+}
+
+#find-us > div {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+}
+
+#find-us > div figure {
+    aspect-ratio: 4 / 3;
+}
+
+/* formulario: panel de papel verde con campos de una línea */
+#reservation {
+    background: var(--paper);
+}
+
+#reservation > header h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+#reservation form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+}
+
+#reservation form > p {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+#reservation form > p:nth-last-child(2),
+#reservation form > p:last-child {
+    grid-column: 1 / -1;
+}
+
+#reservation label {
+    color: var(--muted);
+    font-size: .66rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+#reservation label span {
+    color: var(--gold);
+}
+
+#reservation input,
+#reservation select,
+#reservation textarea {
+    padding: .45rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--muted);
+    border-radius: 0;
+    background: transparent;
+    color: var(--front);
+    resize: vertical;
+}
+
+#reservation input:focus-visible,
+#reservation select:focus-visible,
+#reservation textarea:focus-visible {
+    outline: 0;
+    border-bottom-color: var(--gold);
+}
+
+#reservation select option {
+    background: var(--paper);
+    color: var(--front);
+}
+
+#reservation button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3.25rem;
+    margin-top: .5rem;
+    padding: .85rem 1.35rem;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--gold);
+    color: var(--back);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .35s ease, border-color .35s ease;
+}
+
+#reservation button:hover {
+    background: var(--front);
+    border-color: var(--front);
+}
+
+#reservation button:hover svg {
+    transform: translateX(.3rem);
+}
+
+/* preguntas frecuentes: líneas que se abren */
+#faq {
+    display: grid;
+    grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+#faq > header {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#faq > header h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+}
+
+#faq > header > p:last-child {
+    margin-top: .75rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+    max-width: 30ch;
+}
+
+#faq > div {
+    border-top: 1px solid var(--line);
+}
+
+#faq details {
+    border-bottom: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+}
+
+#faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+#faq summary::-webkit-details-marker {
+    display: none;
+}
+
+#faq summary::after {
+    content: "+";
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--gold);
+    transition: transform .25s ease;
+}
+
+#faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+#faq details p {
+    max-width: 60ch;
+    padding-bottom: 1.1rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------- */
+/* PIE                                                             */
+/* ---------------------------------------------------------------- */
+
+body > footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-block: clamp(2rem, 3.5vw, 3.5rem) clamp(1.5rem, 2.5vw, 2.5rem);
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+}
+
+body > footer > a {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: var(--front);
+    text-decoration: none;
+}
+
+body > footer > a svg {
+    width: 2.6rem;
+    flex: 0 0 auto;
+    color: var(--gold);
+}
+
+body > footer > a span {
+    max-width: 18ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
+    line-height: 1.15;
+}
+
+body > footer > address p:nth-child(odd),
+body > footer > div > p:first-child {
+    margin-bottom: .2rem;
+    color: var(--muted);
+    font-size: .64rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+body > footer > address p:not(:first-child) {
+    margin-bottom: .6rem;
+    font-size: .92rem;
+    line-height: 1.6;
+}
+
+body > footer > div {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+body > footer > div a {
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    color: var(--front);
+    font-size: .92rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: border-color .3s ease, color .3s ease;
+}
+
+body > footer > div a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+body > footer > div ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .4rem;
+}
+
+body > footer > div ul a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    padding-inline: .55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+body > footer > div ul a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--back);
+}
+
+body > footer > p {
+    grid-column: 1 / -1;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .68rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- */
+/* RESPONSIVE                                                      */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    #find-us {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #find-us > address,
+    #find-us > ul,
+    #find-us > div {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 1000px) {
+    #heads > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #heads > div > article:nth-child(2n) {
+        border-right: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    #story > div,
+    #direction article,
+    #brigade article,
+    #menus > div,
+    #signature > div > article,
+    #signature > div > article:nth-child(even),
+    #faq,
+    body > footer {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #signature > div > article figure,
+    #signature > div > article:nth-child(even) figure {
+        order: 0;
+    }
+
+    #signature > div > article > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #from-the-pass > div,
+    #pass > div,
+    #moments > div {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #moments > div figure:nth-child(n) {
+        grid-column: span 1;
+        aspect-ratio: 4 / 3;
+    }
+
+    #pass > div figure:nth-child(n) {
+        aspect-ratio: 4 / 3;
+        margin-top: 0;
+    }
+
+    #story ol li {
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+    }
+
+    #story ol span {
+        grid-column: 2 / -1;
+    }
+
+    #reservation form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    main > section:nth-of-type(3) nav a {
+        grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+    }
+
+    main > section:nth-of-type(3) nav a > em {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --space: clamp(2.75rem, 12vw, 4rem);
+    }
+
+    main > section:first-of-type h1 {
+        font-size: clamp(2.6rem, 12vw, 4.2rem);
+    }
+
+    #heads > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #heads > div > article {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    main > section:first-of-type > a {
+        display: none;
+    }
+
+    body > footer > p {
+        grid-column: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ---------------------------------------------------------------- */
+/* CIERRE (home)                                                   */
+/* ---------------------------------------------------------------- */
+
+#closing > dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+}
+
+#closing > dl > div {
+    padding: clamp(1.1rem, 1.8vw, 1.75rem) clamp(1rem, 1.6vw, 1.6rem) 0 0;
+    border-right: 1px solid var(--line);
+}
+
+#closing > dl > div:last-child {
+    border-right: 0;
+}
+
+#closing dt {
+    margin-bottom: .6rem;
+    color: var(--gold);
+    font-size: .68rem;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+#closing dd {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+    #closing > dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #closing > dl > div:nth-child(2n) {
+        border-right: 0;
+    }
+
+    #closing > dl > div {
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 640px) {
+    #closing > dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #closing > dl > div {
+        border-right: 0;
+    }
+}

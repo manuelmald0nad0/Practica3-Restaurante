@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Cordero de la Alpujarra</title>
+  <desc id="d">Cordero asado con berenjena ahumada y hojas de menta fresca.</desc>
+  <defs>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1a14" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#0d1a14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1a14" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e08a3c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#e08a3c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#0d1a14"/>
+  
+    <ellipse cx="600" cy="470" rx="504" ry="324" fill="#122b1e" opacity=".85"/>
+    <ellipse cx="600" cy="450" rx="480" ry="306" fill="#f2ece1" opacity=".96"/>
+    <ellipse cx="600" cy="450" rx="348" ry="216" fill="#e3d9c6" opacity=".55"/>
+    <path d="M400 520q-20-120 80-150t200 10q100 30 90 130t-190 70q-160 20-180-60z" fill="#5c1f2a" opacity=".9"/>
+    <path d="M440 470q80-50 170-30t120 50" stroke="#b45a3c" stroke-width="9" fill="none" opacity=".8" stroke-linecap="round"/>
+    <path d="M760 380q80-10 120 40t-10 90q-60 20-100-20z" fill="#122b1e" opacity=".75"/>
+    <ellipse cx="820" cy="430" rx="90" ry="40" fill="#2f5a3f" opacity=".9"/>
+    <ellipse cx="575.624839765951" cy="451.5246495231986" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(50.99112563766539 575.624839765951 451.5246495231986)"/><ellipse cx="557.6590146124363" cy="456.27344120293856" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(160.5580358672887 557.6590146124363 456.27344120293856)"/><ellipse cx="733.2302140351385" cy="435.3279832750559" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(79.71193960402161 733.2302140351385 435.3279832750559)"/><ellipse cx="699.4765563402325" cy="410.2174164354801" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(61.237432337366045 699.4765563402325 410.2174164354801)"/><ellipse cx="640.7712057139724" cy="434.4126322120428" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(17.45067933574319 640.7712057139724 434.4126322120428)"/><ellipse cx="749.7808138467371" cy="413.02524749189615" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(99.7794497385621 749.7808138467371 413.02524749189615)"/><ellipse cx="716.3946057949215" cy="388.24151795357466" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(87.96190302819014 716.3946057949215 388.24151795357466)"/><ellipse cx="503.15556133165956" cy="467.9477008059621" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(83.82552882190794 503.15556133165956 467.9477008059621)"/><ellipse cx="455.2166405227035" cy="487.00830303132534" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(144.81559011619538 455.2166405227035 487.00830303132534)"/><ellipse cx="743.4034689702094" cy="483.81473429501057" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(106.03693587239832 743.4034689702094 483.81473429501057)"/><ellipse cx="486.0648911073804" cy="433.2190887257457" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(68.71180489193648 486.0648911073804 433.2190887257457)"/><ellipse cx="532.1360374800861" cy="481.69431932270527" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(76.55292288400233 532.1360374800861 481.69431932270527)"/><ellipse cx="559.9066871590912" cy="528.3646921813488" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(104.74622558802366 559.9066871590912 528.3646921813488)"/><ellipse cx="691.205187169835" cy="430.30554208904505" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(155.656667528674 691.205187169835 430.30554208904505)"/><ellipse cx="751.7237136885524" cy="507.169725112617" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(115.2803716622293 751.7237136885524 507.169725112617)"/><ellipse cx="465.9947695489973" cy="455.4275159910321" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(10.734430435113609 465.9947695489973 455.4275159910321)"/><ellipse cx="456.550763156265" cy="495.87020073086023" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(70.57121779303998 456.550763156265 495.87020073086023)"/><ellipse cx="702.7526696305722" cy="424.77615766227245" rx="14" ry="7" fill="#a9c3ab" opacity=".9" transform="rotate(38.60764623619616 702.7526696305722 424.77615766227245)"/>
+  <rect width="1200" height="900" fill="url(#vignette)"/>
+</svg>

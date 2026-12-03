@@ -1,0 +1,1 @@
+Copy AuthorSignature.ttf from the example project into this folder (fonts/AuthorSignature.ttf).

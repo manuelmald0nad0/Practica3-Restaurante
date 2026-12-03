@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-labelledby="t d">
+  <title id="t">Retrato de la chef fundadora</title>
+  <desc id="d">Silueta de la chef con chaquetilla blanca delante de un arco dorado.</desc>
+  <defs>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1a14" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#0d1a14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1a14" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e08a3c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#e08a3c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="1250" fill="#1b3a2b"/>
+  
+    <rect width="1000" height="1250" fill="#1b3a2b"/>
+    <path d="M0 900h1000v350H0z" fill="#122b1e" opacity=".7"/>
+    <path d="M120 0h760v900H120z" fill="#0d1a14" opacity=".35"/>
+    <path d="M120 760V420a380 380 0 0 1 760 0v340z" fill="none" stroke="#c9a45c" stroke-width="4" opacity=".55"/>
+    <circle cx="500" cy="420" r="230" fill="url(#glow)" opacity=".55"/>
+    <!-- figura -->
+    <g fill="#f2ece1" opacity=".92">
+      <path d="M250 900c0-170 112-268 250-268s250 98 250 268z"/>
+      <path d="M430 640h140v-40H430z"/>
+    </g>
+    <circle cx="500" cy="400" r="108" fill="#e3d9c6"/>
+    <path d="M392 380a108 108 0 0 1 216 0z" fill="#1b3a2b" opacity=".9"/>
+    <circle cx="500" cy="330" r="60" fill="#f2ece1" opacity=".95"/>
+    <path d="M330 900h340" stroke="#c9a45c" stroke-width="3" opacity=".6"/>
+    <path d="M470 620h60l-10 120h-40z" fill="#b45a3c" opacity=".8"/>
+  
+  <rect width="1000" height="1250" fill="url(#vignette)"/>
+</svg>

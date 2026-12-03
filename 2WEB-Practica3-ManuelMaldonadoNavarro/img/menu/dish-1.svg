@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Gamba roja de Motril</title>
+  <desc id="d">Gamba roja sobre salsa de tomate fermentado en un plato claro.</desc>
+  <defs>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1a14" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#0d1a14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1a14" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e08a3c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#e08a3c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#0d1a14"/>
+  
+    <ellipse cx="600" cy="470" rx="504" ry="324" fill="#122b1e" opacity=".85"/>
+    <ellipse cx="600" cy="450" rx="480" ry="306" fill="#f2ece1" opacity=".96"/>
+    <ellipse cx="600" cy="450" rx="348" ry="216" fill="#e3d9c6" opacity=".55"/>
+    <path d="M420 470q80-90 190-60t180 20q60 40 0 90t-200 60q-120-10-170-110z" fill="#b45a3c" opacity=".85"/>
+    <path d="M480 470q60-60 130-40t110 20" stroke="#e08a3c" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M520 520q60 30 150 20" stroke="#f2ece1" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>
+    <circle cx="790" cy="450" r="4" fill="#a84f22" opacity=".7"/><circle cx="771.1840849014596" cy="515.0825608676337" r="7" fill="#a84f22" opacity=".7"/><circle cx="718.4630623531593" cy="567.2747223702045" r="10" fill="#a84f22" opacity=".7"/><circle cx="642.2789774516998" cy="596.2391868272736" r="4" fill="#a84f22" opacity=".7"/><circle cx="557.7210225483003" cy="596.2391868272736" r="7" fill="#a84f22" opacity=".7"/><circle cx="481.53693764684067" cy="567.2747223702045" r="10" fill="#a84f22" opacity=".7"/><circle cx="428.81591509854036" cy="515.0825608676337" r="4" fill="#a84f22" opacity=".7"/><circle cx="410" cy="450" r="7" fill="#a84f22" opacity=".7"/><circle cx="428.81591509854036" cy="384.9174391323663" r="10" fill="#a84f22" opacity=".7"/><circle cx="481.5369376468406" cy="332.7252776297955" r="4" fill="#a84f22" opacity=".7"/><circle cx="557.7210225483002" cy="303.76081317272644" r="7" fill="#a84f22" opacity=".7"/><circle cx="642.2789774516997" cy="303.76081317272644" r="10" fill="#a84f22" opacity=".7"/><circle cx="718.4630623531593" cy="332.7252776297955" r="4" fill="#a84f22" opacity=".7"/><circle cx="771.1840849014596" cy="384.91743913236627" r="7" fill="#a84f22" opacity=".7"/>
+    <g stroke="#2f5a3f" stroke-width="5" fill="none" opacity=".9">
+      <path d="M700 400q30-60 10-100"/><path d="M720 402q50-40 40-90"/>
+    </g>
+  <rect width="1200" height="900" fill="url(#vignette)"/>
+</svg>

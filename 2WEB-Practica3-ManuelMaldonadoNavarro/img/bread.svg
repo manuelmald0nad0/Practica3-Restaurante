@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="t d">
+  <title id="t">Pan de horno y aceite</title>
+  <desc id="d">Hogaza de pan de masa madre con un cuenco de aceite de oliva.</desc>
+  <defs>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1a14" stop-opacity=".45"/>
+      <stop offset=".45" stop-color="#0d1a14" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1a14" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e08a3c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#e08a3c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer>
+      <feComposite operator="over" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="900" height="900" fill="#0d1a14"/>
+  
+    <rect width="900" height="900" fill="#122b1e"/>
+    <ellipse cx="450" cy="700" rx="380" ry="140" fill="#0d1a14" opacity=".7"/>
+    <ellipse cx="450" cy="650" rx="330" ry="90" fill="#e3d9c6" opacity=".25"/>
+    <path d="M210 560q60-200 250-200t230 170q-40 130-240 140t-240-110z" fill="#c9a45c" opacity=".92"/>
+    <path d="M250 520q60-130 210-130t190 110q-40 80-200 90t-200-70z" fill="#9c7a37" opacity=".55"/>
+    <g stroke="#f2ece1" stroke-width="6" fill="none" opacity=".7">
+      <path d="M330 480q40-50 90-50"/><path d="M420 450q40-30 90-20"/>
+    </g>
+    <path d="M600 640q60-40 130-10t40 100q-60 50-140 10t-30-100z" fill="#2f5a3f" opacity=".85"/>
+    <circle cx="680" cy="690" r="34" fill="#a9c3ab" opacity=".5"/>
+    <g stroke="#a9c3ab" stroke-width="5" fill="none" opacity=".8"><path d="M700 660q30-50 20-90"/></g>
+    <circle cx="268" cy="699" r="3" fill="#9c7a37" opacity=".6"/><circle cx="522" cy="600" r="4" fill="#9c7a37" opacity=".6"/><circle cx="494" cy="750" r="2" fill="#9c7a37" opacity=".6"/><circle cx="239" cy="600" r="4" fill="#9c7a37" opacity=".6"/><circle cx="396" cy="728" r="3" fill="#9c7a37" opacity=".6"/><circle cx="255" cy="516" r="3" fill="#9c7a37" opacity=".6"/><circle cx="215" cy="551" r="4" fill="#9c7a37" opacity=".6"/><circle cx="336" cy="515" r="4" fill="#9c7a37" opacity=".6"/><circle cx="221" cy="653" r="1" fill="#9c7a37" opacity=".6"/><circle cx="418" cy="724" r="3" fill="#9c7a37" opacity=".6"/><circle cx="573" cy="739" r="4" fill="#9c7a37" opacity=".6"/><circle cx="234" cy="541" r="2" fill="#9c7a37" opacity=".6"/><circle cx="458" cy="500" r="4" fill="#9c7a37" opacity=".6"/><circle cx="261" cy="545" r="1" fill="#9c7a37" opacity=".6"/><circle cx="679" cy="612" r="2" fill="#9c7a37" opacity=".6"/><circle cx="585" cy="588" r="4" fill="#9c7a37" opacity=".6"/><circle cx="308" cy="623" r="5" fill="#9c7a37" opacity=".6"/><circle cx="272" cy="572" r="3" fill="#9c7a37" opacity=".6"/><circle cx="675" cy="613" r="2" fill="#9c7a37" opacity=".6"/><circle cx="581" cy="531" r="4" fill="#9c7a37" opacity=".6"/><circle cx="514" cy="649" r="3" fill="#9c7a37" opacity=".6"/><circle cx="638" cy="595" r="2" fill="#9c7a37" opacity=".6"/><circle cx="280" cy="588" r="4" fill="#9c7a37" opacity=".6"/><circle cx="522" cy="524" r="1" fill="#9c7a37" opacity=".6"/><circle cx="588" cy="532" r="4" fill="#9c7a37" opacity=".6"/><circle cx="529" cy="654" r="2" fill="#9c7a37" opacity=".6"/><circle cx="505" cy="680" r="4" fill="#9c7a37" opacity=".6"/><circle cx="617" cy="550" r="5" fill="#9c7a37" opacity=".6"/><circle cx="617" cy="664" r="3" fill="#9c7a37" opacity=".6"/><circle cx="478" cy="551" r="2" fill="#9c7a37" opacity=".6"/>
+  <rect width="900" height="900" fill="url(#vignette)"/>
+</svg>
